@@ -14,9 +14,9 @@ rng = np.random.default_rng(int("1181"))
 sample_means = []
 sample_medians = []
 for _ in range(repetitions):
-    sample = rng.standard_normal(size=sample_size)
-    sample_means.append(np.mean(sample))
-    sample_medians.append(np.median(sample))
+	sample = rng.standard_normal(size=sample_size)
+	sample_means.append(np.mean(sample))
+	sample_medians.append(np.median(sample))
 
 # 반복해서 얻은 추정값들의 분산을 구한다. ddof=1이면 분모는 B-1이다.
 mean_variance = np.var(sample_means, ddof=1)
@@ -33,9 +33,9 @@ p_value = 2 * min(left_tail, right_tail)
 # 두 그림에 적용할 한글 글꼴을 고른다.
 available_fonts = font_manager.get_font_names()
 for font in ("AppleGothic", "Malgun Gothic", "NanumGothic", "Noto Sans CJK KR"):
-    if font in available_fonts:
-        rcParams["font.family"] = font
-        break
+	if font in available_fonts:
+		rcParams["font.family"] = font
+		break
 rcParams["axes.unicode_minus"] = False
 
 # 두 자료를 모두 포함하는 12개 구간을 만들고, 각 구간의 개수를 B로 나눈다.
@@ -47,19 +47,19 @@ median_frequencies = median_counts / repetitions
 y_limit = max(mean_frequencies.max(), median_frequencies.max()) + 0.02
 
 for statistic, frequencies, color in [
-    ("표본평균", mean_frequencies, "#28708A"),
-    ("표본중앙값", median_frequencies, "#A75132"),
+	("표본평균", mean_frequencies, "#28708A"),
+	("표본중앙값", median_frequencies, "#A75132"),
 ]:
-    title = f"{statistic}의 상대도수 히스토그램"
-    figure = Figure(figsize=(7, 4), layout="constrained")
-    axis = figure.subplots()
-    axis.bar(bin_edges[:-1], frequencies, width=np.diff(bin_edges), align="edge",
-             color=color, edgecolor="white")
-    axis.set(title=title, xlabel=statistic, ylabel="상대도수",
-             xlim=(bin_edges[0], bin_edges[-1]), ylim=(0, y_limit))
-    axis.set_axisbelow(True)
-    axis.grid(axis="y", alpha=0.2)
-    figure.savefig(f"{title}.png", dpi=180)
+	title = f"{statistic}의 상대도수 히스토그램"
+	figure = Figure(figsize=(7, 4), layout="constrained")
+	axis = figure.subplots()
+	axis.bar(bin_edges[:-1], frequencies, width=np.diff(bin_edges), align="edge",
+			color=color, edgecolor="white")
+	axis.set(title=title, xlabel=statistic, ylabel="상대도수",
+			xlim=(bin_edges[0], bin_edges[-1]), ylim=(0, y_limit))
+	axis.set_axisbelow(True)
+	axis.grid(axis="y", alpha=0.2)
+	figure.savefig(f"{title}.png", dpi=180)
 
 print(f"표본평균 {repetitions}개의 표본분산 = {mean_variance:.8f}")
 print(f"표본중앙값 {repetitions}개의 표본분산 = {median_variance:.8f}")
@@ -70,12 +70,12 @@ print(f"양측 p-value = {p_value:.6f}")
 
 # 계산된 분산과 p-value를 기준으로 두 문장의 결론을 출력한다.
 if mean_variance < median_variance:
-    print("이번 실험에서는 표본평균의 분산이 표본중앙값의 분산보다 작았다.")
+	print("이번 실험에서는 표본평균의 분산이 표본중앙값의 분산보다 작았다.")
 elif mean_variance > median_variance:
-    print("이번 실험에서는 표본중앙값의 분산이 표본평균의 분산보다 작았다.")
+	print("이번 실험에서는 표본중앙값의 분산이 표본평균의 분산보다 작았다.")
 else:
-    print("이번 실험에서는 표본평균의 분산과 표본중앙값의 분산이 같았다.")
+	print("이번 실험에서는 표본평균의 분산과 표본중앙값의 분산이 같았다.")
 
 evidence = "있다" if p_value < alpha else "부족하다"
 print(f"양측 p-value가 {p_value:.6f}이므로 유의수준 {alpha}에서 "
-      f"표본평균의 분산이 이론값 {theoretical_mean_variance:g}과 다르다고 볼 근거가 {evidence}.")
+	f"표본평균의 분산이 이론값 {theoretical_mean_variance:g}과 다르다고 볼 근거가 {evidence}.")
